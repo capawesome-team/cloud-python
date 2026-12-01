@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/capawesome-team/cloud-python/compare/v0.3.2...v0.4.0) (2026-12-01)
+
+
+### ⚠ BREAKING CHANGES
+
+* **license-keys:** `license_keys.create()` and `license_keys.update()` no longer take `package_ids`. `license_keys.list()` and `license_keys.get()` no longer take `relations`.
+
+### Features
+
+* **license-keys:** remove the package parameters ([#20](https://github.com/capawesome-team/cloud-python/issues/20)) ([2a40a99](https://github.com/capawesome-team/cloud-python/commit/2a40a99112e9d4216669c658e1c33b7960ce6e25))
+
 ## [0.3.2](https://github.com/capawesome-team/cloud-python/compare/v0.3.1...v0.3.2) (2026-11-23)
 
 
