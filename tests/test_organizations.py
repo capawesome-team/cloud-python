@@ -40,15 +40,6 @@ def test_list_members_parses_user(client: CapawesomeCloud) -> None:
 
 
 @respx.mock
-def test_create_license_key_sends_package_ids_as_list(client: CapawesomeCloud) -> None:
-    route = respx.post(f"{ORG_URL}/license-keys").mock(
-        return_value=httpx.Response(201, json={"id": "lk1"})
-    )
-    client.organizations.license_keys.create("org1", name="CI", package_ids=("p1",))
-    assert route.calls.last.request.read() == b'{"name":"CI","packageIds":["p1"]}'
-
-
-@respx.mock
 def test_rotate_license_key(client: CapawesomeCloud) -> None:
     respx.post(f"{ORG_URL}/license-keys/lk1/rotate").mock(
         return_value=httpx.Response(200, json={"id": "lk1", "key": "new-key"})
@@ -103,8 +94,6 @@ def test_list_git_repositories(client: CapawesomeCloud) -> None:
 
 @respx.mock
 def test_string_is_not_split_into_characters(client: CapawesomeCloud) -> None:
-    route = respx.post(f"{ORG_URL}/license-keys").mock(
-        return_value=httpx.Response(201, json={"id": "lk1"})
-    )
-    client.organizations.license_keys.create("org1", name="CI", package_ids="p1")
-    assert route.calls.last.request.read() == b'{"name":"CI","packageIds":"p1"}'
+    route = respx.patch(ORG_URL).mock(return_value=httpx.Response(200, json={"id": "org1"}))
+    client.organizations.update("org1", ip_allowlist="10.0.0.1")
+    assert route.calls.last.request.read() == b'{"ipAllowlist":"10.0.0.1"}'

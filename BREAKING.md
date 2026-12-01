@@ -4,8 +4,22 @@ This is a comprehensive list of the breaking changes introduced in the major ver
 
 ## Versions
 
+- [Version 0.4.x](#version-04x)
 - [Version 0.3.x](#version-03x)
 - [Version 0.2.x](#version-02x)
+
+## Version 0.4.x
+
+### Removed `package_ids` and `relations` Parameters
+
+A license key no longer has packages of its own. It gives access to the Premium SDKs that its organization has selected on the Billing page of the Capawesome Cloud Console.
+
+`license_keys.create()` and `license_keys.update()` no longer take `package_ids`. `license_keys.list()` and `license_keys.get()` no longer take `relations`.
+
+```diff
+- client.organizations.license_keys.create(organization_id, name="CI", package_ids=["..."])
++ client.organizations.license_keys.create(organization_id, name="CI")
+```
 
 ## Version 0.3.x
 
