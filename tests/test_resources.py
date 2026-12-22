@@ -226,6 +226,27 @@ def test_set_repository(client: CapawesomeCloud) -> None:
 
 
 @respx.mock
+def test_update_webhook_returns_none(client: CapawesomeCloud) -> None:
+    route = respx.patch(f"{BASE_URL}/v1/apps/app1/webhooks/wh1").mock(
+        return_value=httpx.Response(204)
+    )
+    assert client.apps.webhooks.update("app1", "wh1", signing_secret=None) is None
+    assert route.calls.last.request.read() == b'{"signingSecret":null}'
+
+
+@respx.mock
+def test_list_webhook_deliveries_sends_status(client: CapawesomeCloud) -> None:
+    route = respx.get(f"{BASE_URL}/v1/apps/app1/webhooks/wh1/deliveries").mock(
+        return_value=httpx.Response(
+            200, json=[{"id": "del1", "status": "failed", "responseStatusCode": 500}]
+        )
+    )
+    deliveries = client.apps.webhooks.deliveries.list_page("app1", "wh1", status="failed")
+    assert route.calls.last.request.url.params["status"] == "failed"
+    assert deliveries[0].response_status_code == 500
+
+
+@respx.mock
 def test_users_me(client: CapawesomeCloud) -> None:
     respx.get(f"{BASE_URL}/v1/users/me").mock(
         return_value=httpx.Response(200, json={"id": "u1", "email": "jane@example.com"})
