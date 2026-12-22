@@ -37,6 +37,7 @@ __all__ = [
     "AppEnvironmentSecret",
     "AppCertificate",
     "AppWebhook",
+    "AppWebhookDelivery",
     "AppAutomation",
     "AppConfiguration",
     "AppGitRepository",
@@ -200,8 +201,22 @@ class AppWebhook(CapawesomeModel):
     url: Optional[str] = None
     events: Optional[list[str]] = None
     format: Optional[str] = None
-    enabled: Optional[bool] = None
+    disabled_at: Optional[datetime] = None
+    consecutive_failure_count: Optional[int] = None
     app_id: Optional[str] = None
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
+
+
+class AppWebhookDelivery(CapawesomeModel):
+    app_webhook_id: Optional[str] = None
+    status: Optional[str] = None
+    attempt_count: Optional[int] = None
+    audit_log_id: Optional[str] = None
+    type: Optional[str] = None
+    next_attempt_at: Optional[datetime] = None
+    response_status_code: Optional[int] = None
+    response_body: Optional[str] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 
