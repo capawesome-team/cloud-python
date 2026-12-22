@@ -48,6 +48,39 @@ def test_rotate_license_key(client: CapawesomeCloud) -> None:
 
 
 @respx.mock
+def test_list_audit_logs_sends_filters_and_relations(client: CapawesomeCloud) -> None:
+    route = respx.get(f"{ORG_URL}/audit-logs").mock(return_value=httpx.Response(200, json=[]))
+    client.organizations.audit_logs.list_page(
+        "org1",
+        created_since="2026-12-01",
+        type=["app.created", "app.deleted"],
+        relations="app,user",
+    )
+    assert route.calls.last.request.url.params == httpx.QueryParams(
+        {"createdSince": "2026-12-01", "type": "app.created,app.deleted", "relations": "app,user"}
+    )
+
+
+@respx.mock
+def test_count_audit_logs_sends_filter(client: CapawesomeCloud) -> None:
+    route = respx.get(f"{ORG_URL}/audit-logs/count").mock(
+        return_value=httpx.Response(200, json={"hasMore": False, "total": 42})
+    )
+    client.organizations.audit_logs.count("org1", type="app.created")
+    assert route.calls.last.request.url.params["type"] == "app.created"
+
+
+@respx.mock
+def test_export_audit_logs_sends_filter_and_returns_bytes(client: CapawesomeCloud) -> None:
+    route = respx.get(f"{ORG_URL}/audit-logs/export").mock(
+        return_value=httpx.Response(200, content=b"id,type\n")
+    )
+    data = client.organizations.audit_logs.export("org1", type="app.created")
+    assert route.calls.last.request.url.params["type"] == "app.created"
+    assert data == b"id,type\n"
+
+
+@respx.mock
 def test_get_team_sends_relations(client: CapawesomeCloud) -> None:
     route = respx.get(f"{ORG_URL}/teams/t1").mock(
         return_value=httpx.Response(200, json={"id": "t1", "teamApps": []})

@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Any, List, Mapping, Optional, Sequence, TypeVar
+from typing import Any, List, Mapping, Optional, Sequence, TypeVar, Union
 
 from .._http import HttpClient
 from .._types import NotGiven
@@ -35,6 +35,16 @@ def to_list(values: object) -> object:
     if isinstance(values, Sequence) and not isinstance(values, str):
         return list(values)
     return values
+
+
+def join_values(values: Union[str, Sequence[str], None]) -> Optional[str]:
+    """Join a sequence of strings with commas for a query parameter.
+
+    A single string and ``None`` are passed through.
+    """
+    if values is None or isinstance(values, str):
+        return values
+    return ",".join(values)
 
 
 class BaseResource:

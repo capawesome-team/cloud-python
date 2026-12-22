@@ -8,7 +8,7 @@ from typing import List, Optional, Sequence, Union
 from ..exceptions import CapawesomeCloudError
 from ..models import Job, JobFailureSummary, JobLog
 from ..pagination import DEFAULT_PAGE_SIZE, Paginator
-from ._base import BaseResource, build_params
+from ._base import BaseResource, build_params, join_values
 
 #: Statuses that mean a job has stopped running.
 TERMINAL_STATUSES = frozenset({"succeeded", "failed", "canceled", "rejected", "timed_out"})
@@ -33,7 +33,7 @@ class JobsResource(BaseResource):
         params = build_params(
             {
                 "organizationId": organization_id,
-                "status": _join_statuses(status),
+                "status": join_values(status),
                 "relations": relations,
             }
         )
@@ -54,7 +54,7 @@ class JobsResource(BaseResource):
                 "organizationId": organization_id,
                 "limit": limit,
                 "offset": offset,
-                "status": _join_statuses(status),
+                "status": join_values(status),
                 "relations": relations,
             }
         )
@@ -111,9 +111,3 @@ class JobsResource(BaseResource):
                     f"(last status: {job.status})."
                 )
             time.sleep(poll_interval)
-
-
-def _join_statuses(status: Union[str, Sequence[str], None]) -> Optional[str]:
-    if status is None or isinstance(status, str):
-        return status
-    return ",".join(status)
