@@ -24,7 +24,7 @@ from .organizations import OrganizationsResource
 from .repository import RepositoryResource
 from .teams import TeamAppsResource, TeamMembersResource, TeamsResource
 from .users import UsersResource
-from .webhooks import WebhooksResource
+from .webhooks import WebhookDeliveriesResource, WebhooksResource
 
 __all__ = [
     "AppsResource",
@@ -52,5 +52,6 @@ __all__ = [
     "TeamMembersResource",
     "TeamsResource",
     "UsersResource",
+    "WebhookDeliveriesResource",
     "WebhooksResource",
 ]

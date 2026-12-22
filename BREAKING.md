@@ -4,9 +4,43 @@ This is a comprehensive list of the breaking changes introduced in the major ver
 
 ## Versions
 
+- [Version 0.5.x](#version-05x)
 - [Version 0.4.x](#version-04x)
 - [Version 0.3.x](#version-03x)
 - [Version 0.2.x](#version-02x)
+
+## Version 0.5.x
+
+### Webhook Event Names
+
+The event names of a webhook have a new form. The API no longer takes the old names.
+
+| Before                   | Now                      |
+| ------------------------ | ------------------------ |
+| `app_build_created`      | `app_build.created`      |
+| `app_deployment_created` | `app_deployment.created` |
+| `job_created`            | `job.created`            |
+| `job_finished`           | `job.finished`           |
+
+```diff
+- client.apps.webhooks.create(app_id, name="CI", url="https://example.com/webhook", events=["job_finished"])
++ client.apps.webhooks.create(app_id, name="CI", url="https://example.com/webhook", events=["job.finished"])
+```
+
+### Removed `enabled` and `format` Parameters
+
+`webhooks.update()` no longer takes `enabled` and `format`. Use `webhooks.enable()` and `webhooks.disable()` to turn a webhook on and off. The format of a webhook cannot change after the webhook is created.
+
+`AppWebhook.enabled` has been removed. `AppWebhook.disabled_at` holds the date on which a webhook was disabled, and it is `None` while the webhook is enabled.
+
+```diff
+- client.apps.webhooks.update(app_id, webhook_id, enabled=False)
++ client.apps.webhooks.disable(app_id, webhook_id)
+```
+
+### `webhooks.update()` Returns `None`
+
+`webhooks.update()` now returns `None`, because the API answers an update without a body. Use `webhooks.get()` to read the webhook after an update.
 
 ## Version 0.4.x
 
