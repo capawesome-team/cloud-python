@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.5.0](https://github.com/capawesome-team/cloud-python/compare/v0.4.0...v0.5.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **webhooks:** Webhook event names have a new form, such as `job.finished` in place of `job_finished`. `webhooks.update()` returns `None` and no longer takes `enabled` and `format`. `AppWebhook.enabled` is replaced by `AppWebhook.disabled_at`.
+
+### Features
+
+* **audit-logs:** add the audit logs of an organization ([#25](https://github.com/capawesome-team/cloud-python/issues/25)) ([34493a7](https://github.com/capawesome-team/cloud-python/commit/34493a72a99b02904c4b76253eae3bbcbdb63ce9))
+* **webhooks:** add deliveries and the enable, disable and test methods ([#24](https://github.com/capawesome-team/cloud-python/issues/24)) ([115c206](https://github.com/capawesome-team/cloud-python/commit/115c206469097fd49d1630bbe03a5faf0378b14b))
+
 ## [0.4.0](https://github.com/capawesome-team/cloud-python/compare/v0.3.2...v0.4.0) (2026-12-01)
 
 
