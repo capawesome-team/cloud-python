@@ -8,6 +8,7 @@ from .._http import HttpClient
 from .._types import NOT_GIVEN, NotGiven
 from ..models import Organization
 from ._base import BaseResource, build_body, to_list
+from .audit_logs import AuditLogsResource
 from .git_connections import GitConnectionsResource
 from .invitations import InvitationsResource
 from .license_keys import LicenseKeysResource
@@ -27,6 +28,7 @@ class OrganizationsResource(BaseResource):
 
     def __init__(self, http: HttpClient) -> None:
         super().__init__(http)
+        self.audit_logs = AuditLogsResource(http)
         self.git_connections = GitConnectionsResource(http)
         self.invitations = InvitationsResource(http)
         self.license_keys = LicenseKeysResource(http)

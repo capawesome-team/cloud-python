@@ -16,7 +16,7 @@ resources. Field names are exposed in Pythonic
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Optional
+from typing import Any, Optional
 
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
@@ -49,6 +49,8 @@ __all__ = [
     "OrganizationMember",
     "OrganizationInvitation",
     "LicenseKey",
+    "AuditLog",
+    "AuditLogCount",
     "Team",
     "TeamApp",
     "TeamMember",
@@ -309,6 +311,32 @@ class LicenseKey(CapawesomeModel):
     organization_id: Optional[str] = None
     expires_at: Optional[datetime] = None
     created_at: Optional[datetime] = None
+
+
+class AuditLog(CapawesomeModel):
+    type: Optional[str] = None
+    actor_type: Optional[str] = None
+    organization_id: Optional[str] = None
+    app: Optional[App] = None
+    app_id: Optional[str] = None
+    object_id: Optional[str] = None
+    user: Optional[User] = None
+    user_id: Optional[str] = None
+    data: Optional[dict[str, Any]] = None
+    country: Optional[str] = None
+    ip_address: Optional[str] = None
+    user_agent: Optional[str] = None
+    session_id: Optional[str] = None
+    token_id: Optional[str] = None
+    job_token_id: Optional[str] = None
+    created_at: Optional[datetime] = None
+
+
+class AuditLogCount(CapawesomeModel):
+    """``total`` counts at most 10,000 audit logs. ``has_more`` is ``True`` when more logs match."""
+
+    has_more: Optional[bool] = None
+    total: Optional[int] = None
 
 
 class Team(CapawesomeModel):

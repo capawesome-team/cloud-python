@@ -1,6 +1,7 @@
 """Resource clients."""
 
 from .apps import AppsResource
+from .audit_logs import AuditLogsResource
 from .automations import AutomationsResource
 from .build_sources import BuildSourcesResource
 from .builds import BuildArtifactsResource, BuildsResource
@@ -28,6 +29,7 @@ from .webhooks import WebhookDeliveriesResource, WebhooksResource
 
 __all__ = [
     "AppsResource",
+    "AuditLogsResource",
     "AutomationsResource",
     "BuildArtifactsResource",
     "BuildSourcesResource",

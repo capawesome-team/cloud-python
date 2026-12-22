@@ -79,6 +79,22 @@ team = client.organizations.teams.create(organization_id, name="Mobile")
 client.organizations.teams.apps.create(organization_id, team.id, app_id=app_id)
 ```
 
+#### Audit logs
+
+```python
+audit_logs = client.organizations.audit_logs.list(
+    organization_id,
+    type=["app_channel.created", "app_channel.paused"],
+    created_since="2027-01-01",
+    relations="user",
+)
+
+# Export every matching audit log as a CSV file
+data = client.organizations.audit_logs.export(organization_id)
+with open("audit-logs.csv", "wb") as file:
+    file.write(data)
+```
+
 ### Apps
 
 ```python
@@ -273,6 +289,7 @@ client.apps.devices.update(app_id, device_id, forced_app_channel_id=None)
 | `client.organizations.invitations`     | Invite users to an organization.                  |
 | `client.organizations.teams`           | Manage teams and their apps and members.          |
 | `client.organizations.license_keys`    | Manage license keys for Premium SDKs.             |
+| `client.organizations.audit_logs`      | List, count and export audit logs.                |
 | `client.organizations.git_connections` | Manage Git connections and browse repositories.   |
 | `client.jobs`                          | Inspect background jobs and their logs.           |
 | `client.users`                         | Access the authenticated user.                    |
