@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.1](https://github.com/capawesome-team/cloud-python/compare/v0.5.0...v0.5.1) (2026-12-24)
+
+
+### Features
+
+* **build-presets:** add the build presets of an app ([#27](https://github.com/capawesome-team/cloud-python/issues/27)) ([edca250](https://github.com/capawesome-team/cloud-python/commit/edca2508d4404b13e5d7470ea49c1a4503ec143a))
+
 ## [0.5.0](https://github.com/capawesome-team/cloud-python/compare/v0.4.0...v0.5.0) (2026-12-22)
 
 
