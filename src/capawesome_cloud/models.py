@@ -40,6 +40,7 @@ __all__ = [
     "AppWebhookDelivery",
     "AppAutomation",
     "AppConfiguration",
+    "AppBuildPreset",
     "AppGitRepository",
     "Job",
     "JobFailureSummary",
@@ -236,6 +237,26 @@ class AppConfiguration(CapawesomeModel):
     name: Optional[str] = None
     display_name: Optional[str] = None
     package_name: Optional[str] = None
+    app_id: Optional[str] = None
+    created_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = None
+
+
+class AppBuildPreset(CapawesomeModel):
+    name: Optional[str] = None
+    platform: Optional[str] = None
+    git_ref: Optional[str] = None
+    build_type: Optional[str] = None
+    build_stack: Optional[str] = None
+    app_certificate_id: Optional[str] = None
+    app_channel_ids: Optional[list[str]] = None
+    app_configuration_id: Optional[str] = None
+    app_destination_id: Optional[str] = None
+    app_environment_id: Optional[str] = None
+    app_certificate: Optional[AppCertificate] = None
+    app_configuration: Optional[AppConfiguration] = None
+    app_destination: Optional[AppDestination] = None
+    app_environment: Optional[AppEnvironment] = None
     app_id: Optional[str] = None
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None

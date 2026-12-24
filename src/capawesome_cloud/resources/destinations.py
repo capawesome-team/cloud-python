@@ -7,7 +7,7 @@ from typing import List, Optional, Union
 from .._types import NOT_GIVEN, NotGiven
 from ..models import AppDestination
 from ..pagination import DEFAULT_PAGE_SIZE, Paginator
-from ._base import BaseResource, build_body, build_params
+from ._base import BaseResource, build_body, build_params, map_write_fields
 
 # Fields shared by create and update.
 _WRITE_FIELDS = {
@@ -59,7 +59,14 @@ class DestinationsResource(BaseResource):
         ``apple_submit_for_review``, ``firebase_tester_groups``, ``huawei_app_id``
         or ``default_language`` (see the API reference for the full list).
         """
-        body = build_body({"type": type, **_map_write_fields({"name": name, **fields})})
+        body = build_body(
+            {
+                "type": type,
+                **map_write_fields(
+                    {"name": name, **fields}, write_fields=_WRITE_FIELDS, resource="destination"
+                ),
+            }
+        )
         return self._request_model("POST", self._base(app_id), AppDestination, json=body)
 
     def list(
@@ -115,7 +122,7 @@ class DestinationsResource(BaseResource):
 
     def update(self, app_id: str, destination_id: str, **fields: object) -> AppDestination:
         """Update a destination. Provide fields by their snake_case names."""
-        body = _map_write_fields(fields)
+        body = map_write_fields(fields, write_fields=_WRITE_FIELDS, resource="destination")
         return self._request_model(
             "PATCH", f"{self._base(app_id)}/{destination_id}", AppDestination, json=body
         )
@@ -140,15 +147,3 @@ class DestinationsResource(BaseResource):
             resource="destination",
             params={"platform": platform},
         )
-
-
-def _map_write_fields(fields: dict[str, object]) -> dict[str, object]:
-    body: dict[str, object] = {}
-    for key, value in fields.items():
-        if isinstance(value, NotGiven):
-            continue
-        api_key = _WRITE_FIELDS.get(key)
-        if api_key is None:
-            raise TypeError(f"Unknown destination field: {key!r}")
-        body[api_key] = value
-    return body
