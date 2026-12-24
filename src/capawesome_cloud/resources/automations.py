@@ -4,10 +4,9 @@ from __future__ import annotations
 
 from typing import List, Optional
 
-from .._types import NotGiven
 from ..models import AppAutomation
 from ..pagination import DEFAULT_PAGE_SIZE, Paginator
-from ._base import BaseResource, build_params
+from ._base import BaseResource, build_params, map_write_fields
 
 _WRITE_FIELDS = {
     "name": "name",
@@ -51,7 +50,11 @@ class AutomationsResource(BaseResource):
         ``app_channel_names``) after they succeed; ``app_channel_id`` and
         ``app_channel_name`` are deprecated.
         """
-        body = _map_write_fields({"name": name, "trigger_type": trigger_type, **fields})
+        body = map_write_fields(
+            {"name": name, "trigger_type": trigger_type, **fields},
+            write_fields=_WRITE_FIELDS,
+            resource="automation",
+        )
         return self._request_model("POST", self._base(app_id), AppAutomation, json=body)
 
     def list(
@@ -108,7 +111,7 @@ class AutomationsResource(BaseResource):
 
         Omitted fields stay unchanged; pass ``app_channel_ids=[]`` to remove all channels.
         """
-        body = _map_write_fields(fields)
+        body = map_write_fields(fields, write_fields=_WRITE_FIELDS, resource="automation")
         return self._request_model(
             "PATCH", f"{self._base(app_id)}/{automation_id}", AppAutomation, json=body
         )
@@ -116,15 +119,3 @@ class AutomationsResource(BaseResource):
     def delete(self, app_id: str, automation_id: str) -> None:
         """Delete an automation."""
         self._request_none("DELETE", f"{self._base(app_id)}/{automation_id}")
-
-
-def _map_write_fields(fields: dict[str, object]) -> dict[str, object]:
-    body: dict[str, object] = {}
-    for key, value in fields.items():
-        if isinstance(value, NotGiven):
-            continue
-        api_key = _WRITE_FIELDS.get(key)
-        if api_key is None:
-            raise TypeError(f"Unknown automation field: {key!r}")
-        body[api_key] = value
-    return body

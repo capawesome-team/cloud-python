@@ -275,6 +275,7 @@ client.apps.devices.update(app_id, device_id, forced_app_channel_id=None)
 | `client.apps.builds`                   | Trigger and manage native builds.                 |
 | `client.apps.builds.artifacts`         | List and download build artifacts.                |
 | `client.apps.build_sources`            | Register and download native build sources.       |
+| `client.apps.build_presets`            | Manage build presets.                             |
 | `client.apps.certificates`             | Manage signing certificates.                      |
 | `client.apps.destinations`             | Manage app store publishing destinations.         |
 | `client.apps.environments`             | Manage environments, secrets and variables.       |

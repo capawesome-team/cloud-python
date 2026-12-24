@@ -3,6 +3,7 @@
 from .apps import AppsResource
 from .audit_logs import AuditLogsResource
 from .automations import AutomationsResource
+from .build_presets import BuildPresetsResource
 from .build_sources import BuildSourcesResource
 from .builds import BuildArtifactsResource, BuildsResource
 from .certificates import CertificatesResource
@@ -32,6 +33,7 @@ __all__ = [
     "AuditLogsResource",
     "AutomationsResource",
     "BuildArtifactsResource",
+    "BuildPresetsResource",
     "BuildSourcesResource",
     "BuildsResource",
     "CertificatesResource",

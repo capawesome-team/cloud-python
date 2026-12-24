@@ -166,6 +166,11 @@ def test_automation_update_clears_channels_with_empty_list(client: CapawesomeClo
     assert route.calls.last.request.read() == b'{"appChannelIds":[]}'
 
 
+def test_build_preset_update_rejects_platform(client: CapawesomeCloud) -> None:
+    with pytest.raises(TypeError, match="platform"):
+        client.apps.build_presets.update("app1", "preset1", platform="ios")
+
+
 @respx.mock
 def test_destination_create_sends_type_and_new_fields(client: CapawesomeCloud) -> None:
     route = respx.post(f"{BASE_URL}/v1/apps/app1/destinations").mock(

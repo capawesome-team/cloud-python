@@ -26,6 +26,24 @@ def build_params(values: Mapping[str, Any]) -> dict[str, Any]:
     }
 
 
+def map_write_fields(
+    fields: Mapping[str, object], *, write_fields: Mapping[str, str], resource: str
+) -> dict[str, object]:
+    """Rename snake_case fields to their API names, dropping :data:`NOT_GIVEN` entries.
+
+    Raises :class:`TypeError` for a field that ``write_fields`` does not list.
+    """
+    body: dict[str, object] = {}
+    for key, value in fields.items():
+        if isinstance(value, NotGiven):
+            continue
+        api_key = write_fields.get(key)
+        if api_key is None:
+            raise TypeError(f"Unknown {resource} field: {key!r}")
+        body[api_key] = value
+    return body
+
+
 def to_list(values: object) -> object:
     """Convert a sequence to a JSON-serializable list, passing sentinels through.
 

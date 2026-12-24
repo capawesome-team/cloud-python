@@ -10,6 +10,7 @@ from ..models import App
 from ..pagination import DEFAULT_PAGE_SIZE, Paginator
 from ._base import BaseResource, build_body, build_params
 from .automations import AutomationsResource
+from .build_presets import BuildPresetsResource
 from .build_sources import BuildSourcesResource
 from .builds import BuildsResource
 from .certificates import CertificatesResource
@@ -38,6 +39,7 @@ class AppsResource(BaseResource):
         self.channels = ChannelsResource(http)
         self.builds = BuildsResource(http)
         self.build_sources = BuildSourcesResource(http)
+        self.build_presets = BuildPresetsResource(http)
         self.deployments = DeploymentsResource(http)
         self.destinations = DestinationsResource(http)
         self.devices = DevicesResource(http)
